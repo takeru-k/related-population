@@ -95,10 +95,26 @@
       document.querySelector(".js-hero") || document.querySelector(".page-header");
     const footer = document.querySelector(".footer");
 
+    const mqWide = window.matchMedia("(min-width: 1024px)");
     let pastTarget = false;
     let footerVisible = false;
+    let scrolled = false;
     const update = () =>
-      button.classList.toggle("is-visible", pastTarget && !footerVisible);
+      button.classList.toggle(
+        "is-visible",
+        mqWide.matches ? pastTarget && !footerVisible : scrolled,
+      );
+
+    const onScroll = () => {
+      const next = window.scrollY > 10;
+      if (next !== scrolled) {
+        scrolled = next;
+        update();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    mqWide.addEventListener("change", update);
+    onScroll();
 
     new IntersectionObserver(([entry]) => {
       pastTarget = !entry.isIntersecting;
@@ -113,9 +129,42 @@
     }
   };
 
+  const initTermArchive = () => {
+    const list = document.querySelector(".js-term-archive");
+    if (!list) return;
+
+    const taxonomy = list.dataset.taxonomy;
+    const page = `${taxonomy}-activity.html`;
+    const requested = new URLSearchParams(window.location.search).get("term");
+    const links = [...document.querySelectorAll(".sidebar__link")].filter((link) =>
+      link.getAttribute("href").startsWith(`${page}?term=`),
+    );
+    const slugOf = (link) => new URL(link.href).searchParams.get("term");
+    const current =
+      links.find((link) => slugOf(link) === requested) ||
+      links.find((link) => slugOf(link) === list.dataset.default);
+    if (!current) return;
+
+    const slug = slugOf(current);
+    const name = current.firstChild.textContent.trim();
+
+    list.querySelectorAll(":scope > li").forEach((item) => {
+      item.hidden = item.dataset[taxonomy] !== slug;
+    });
+
+    document.querySelectorAll(".sidebar__item").forEach((item) => {
+      item.classList.toggle("is-current", item.contains(current));
+    });
+
+    const label = document.querySelector(".js-term-name");
+    if (label) label.textContent = name;
+    document.title = document.title.replace(/^[^｜]+/, name);
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     initDrawer();
     initHero();
     initFloatingEntry();
+    initTermArchive();
   });
 })();

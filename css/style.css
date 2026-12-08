@@ -112,7 +112,6 @@ a {
 }
 
 :root {
-
   --color-main: #005331;
   --color-main-dark: #00341a;
   --color-sub: #f2716d;
@@ -137,8 +136,7 @@ a {
   --font-round:
     "Zen Maru Gothic", "Hiragino Maru Gothic ProN", var(--font-base);
   --font-en: "Hiragino Sans", "Noto Sans JP", "Arial", sans-serif;
-  --font-num:
-    "BIZ UDPGothic", var(--font-base);
+  --font-num: "BIZ UDPGothic", var(--font-base);
 
   --fz-sm: 0.875rem;
   --fz-md: 1rem;
@@ -390,7 +388,6 @@ body.is-drawer-open {
 }
 
 .button--underline {
-
   padding-top: 0.5em;
   padding-bottom: 0.7em;
 }
@@ -686,7 +683,6 @@ a.term-label {
 
 @media (min-width: 768px) {
   .news-list__item a {
-
     grid-template-columns: 7em 7.5em 1fr;
     grid-template-areas: "date category title";
     align-items: center;
@@ -950,11 +946,7 @@ a.term-label {
 @media (min-width: 1200px) {
   .global-nav__list {
     display: flex;
-    gap: clamp(
-      18px,
-      calc(18px + (100vw - 1200px) * 0.2),
-      40px
-    );
+    gap: clamp(18px, calc(18px + (100vw - 1200px) * 0.2), 40px);
   }
 }
 
@@ -1570,6 +1562,11 @@ a.term-label {
   }
 }
 
+.target__notes {
+  display: grid;
+  gap: 6px;
+}
+
 .target__table {
   width: 100%;
   border-collapse: collapse;
@@ -1594,7 +1591,6 @@ a.term-label {
 }
 
 .target__table thead small {
-
   margin-left: 1em;
   color: var(--color-note);
   font-size: var(--fz-sm);
@@ -1810,11 +1806,7 @@ a.term-label {
     min-height: 84px;
     padding: 12px;
     border-radius: var(--radius-lg);
-    font-size: clamp(
-      1rem,
-      1.6vw,
-      1.25rem
-    );
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
   }
 }
 
@@ -1978,50 +1970,90 @@ a.term-label {
 
 .floating-entry {
   position: fixed;
-  right: 0;
-  bottom: 16px;
+  bottom: 0;
+  left: 50%;
   z-index: 90;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 16px 10px;
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  justify-content: center;
+  gap: 16px;
+  width: min(calc(100% - 64px), 400px);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
   background-color: var(--color-sub);
   color: var(--color-white);
-  font-size: var(--fz-sm);
+  font-size: var(--fz-lg);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
-  translate: 100% 0;
+  translate: -50% calc(100% + 16px);
   transition:
     translate var(--transition-speed),
     opacity var(--transition-speed);
 }
 
+.floating-entry::before,
 .floating-entry::after {
   content: "";
   flex-shrink: 0;
-  width: 1em;
-  height: 1em;
+  width: 0.6em;
+  height: 0.7em;
   background-color: currentColor;
-  -webkit-mask: var(--icon-arrow-right) no-repeat center / contain;
-  mask: var(--icon-arrow-right) no-repeat center / contain;
-  rotate: 90deg;
 }
 
-@media (min-width: 1024px) {
-  .floating-entry {
-    top: 50%;
-    bottom: auto;
-    padding: 20px 12px;
-    font-size: var(--fz-sm);
-    transform: translateY(-50%);
-  }
+.floating-entry::before {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.floating-entry::after {
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
 }
 
 .floating-entry.is-visible {
-  translate: 0 0;
+  translate: -50% 0;
+}
+
+.footer {
+  padding-bottom: 72px;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding-bottom: 0;
+  }
+
+  .floating-entry {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    gap: 4px;
+    width: auto;
+    padding: 20px 12px;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    font-size: var(--fz-sm);
+    letter-spacing: 0.12em;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+    translate: 100% 0;
+  }
+
+  .floating-entry::before {
+    content: none;
+  }
+
+  .floating-entry::after {
+    width: 1em;
+    height: 1em;
+    clip-path: none;
+    -webkit-mask: var(--icon-arrow-right) no-repeat center / contain;
+    mask: var(--icon-arrow-right) no-repeat center / contain;
+    rotate: 90deg;
+  }
+
+  .floating-entry.is-visible {
+    translate: 0 0;
+  }
 }
 
 @media (any-hover: hover) {
@@ -2128,7 +2160,7 @@ a.term-label {
 }
 
 .visually-hidden,
-.screen-reader-text  {
+.screen-reader-text {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
